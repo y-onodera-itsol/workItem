@@ -1,0 +1,8 @@
+name: id
+in: path
+required: true
+description: タスクのID
+schema:
+  type: string
+  format: uuid
+

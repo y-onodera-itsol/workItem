@@ -1,0 +1,31 @@
+type: object
+required:
+  - id
+  - title
+  - createdAt
+  - updatedAt
+properties:
+  id:
+    type: string
+    format: uuid
+    description: タスクの ID
+    examples: "123e4567-e89b-12d3-a456-426614174000"
+  title:
+    type: string
+    description: タスクのタイトル
+    examples: "サンプルタスク"
+  description:
+    type: string
+    description: タスクの説明
+    examples: "これはサンプルです"
+  createdAt:
+    type: string
+    format: date-time
+    description: 作成日時
+    examples: "2026-01-01T10:08:36"
+  updatedAt:
+    type: string
+    format: date-time
+    description: 更新日時
+    examples: "2026-01-01T10:08:36"
+
