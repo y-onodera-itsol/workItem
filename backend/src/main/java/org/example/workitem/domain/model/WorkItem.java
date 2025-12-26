@@ -20,7 +20,7 @@ public class WorkItem {
 
   public static WorkItem createNew(WorkItemId id, String title, String description, Instant now) {
     return new WorkItem(
-        WorkItemId.newId(), title, description, now);
+        id, title, description, now);
   }
 
   public void update(String title, String description, Instant now) {

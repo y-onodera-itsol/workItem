@@ -10,7 +10,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/work-items")
+@RequestMapping("/api/workitems")
+@CrossOrigin(origins = "*")
 public class WorkItemController {
 
   private final WorkItemApplicationService app;
