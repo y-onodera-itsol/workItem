@@ -1,0 +1,130 @@
+openapi: 3.0.0
+
+info:
+  title: タスク管理 API
+  description: タスク管理 REST API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3001/api
+    description: ローカル開発サーバー
+
+paths:
+  /workitems:
+    get:
+      summary: すべてのタスクを取得
+      operationId: getAllWorkItems
+      tags:
+        - WorkItems
+      responses:
+        '200':
+          description: request is succeeded
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: './components/schemas/WorkItem.yaml'
+  
+    post:
+      summary: 新しいタスクを作成
+      operationId: createWorkItem
+      tags:
+        - WorkItems
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './components/schemas/WorkItemRequest.yaml'
+            examples:
+              title: "新しいタスク"
+              description: "説明文"
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: './components/schemas/WorkItem.yaml'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: './components/schemas/Error.yaml'
+
+  /workitems/{id}:
+    get:
+      summary: 特定のタスクを取得
+      operationId: getWorkItemById
+      tags:
+        - WorkItems
+      parameters:
+        - $ref: './components/parameters/WorkItemId.yaml'
+      responses:
+        '200':
+          description: request is succeeded
+          content:
+            application/json:
+              schema:
+                $ref: './components/schemas/WorkItem.yaml'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: './components/schemas/Error.yaml'
+    
+    put:
+      summary: タスクを更新
+      operationId: updateWorkItem
+      tags:
+        - WorkItems
+      parameters:
+        - $ref: './components/parameters/WorkItemId.yaml'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './components/schemas/WorkItemRequest.yaml'
+            examples:
+              title: "更新されたタスク"
+              description: "更新された説明文"
+      responses:
+        '200':
+          description: request is succeeded
+          content:
+            application/json:
+              schema:
+                $ref: './components/schemas/WorkItem.yaml'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: './components/schemas/Error.yaml'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: './components/schemas/Error.yaml'
+    
+    delete:
+      summary: タスクを削除
+      operationId: deleteWorkItem
+      tags:
+        - WorkItems
+      parameters:
+        - $ref: './components/parameters/WorkItemId.yaml'
+      responses:
+        '204':
+          description: 削除成功
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: './components/schemas/Error.yaml'

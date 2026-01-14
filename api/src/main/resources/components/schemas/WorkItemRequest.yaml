@@ -1,0 +1,13 @@
+type: object
+required:
+  - title
+properties:
+  title:
+    type: string
+    description: タスクのタイトル
+    examples: "新しいタスク"
+  description:
+    type: string
+    description: タスクの説明
+    examples: "説明文"
+
